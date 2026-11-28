@@ -22,6 +22,17 @@ export default function Home() {
     }
   };
 
+  const ensureXSLT = async () => {
+    if (typeof XSLTProcessor !== 'undefined') return;
+    await new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/xslt-polyfill.min.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('No se pudo cargar el polyfill de XSLT'));
+      document.head.appendChild(s);
+    });
+  };
+
   const previewHTML = async () => {
     if (!file) {
       setError("Por favor selecciona un archivo XML");
@@ -140,6 +151,7 @@ export default function Home() {
       throw new Error('El archivo XSL no es válido');
     }
 
+    await ensureXSLT();
     const xsltProcessor = new XSLTProcessor();
     xsltProcessor.importStylesheet(xslDoc);
 
@@ -314,7 +326,7 @@ export default function Home() {
             disabled={!file || loading}
             className="w-full py-3 px-6 text-white font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors duration-200 shadow-lg hover:shadow-xl"
           >
-            {loading ? "Procesando..." : "👁️ Previsualizar HTML"}
+            {loading ? "Procesando..." : "Previsualizar HTML"}
           </button>
         </div>
 

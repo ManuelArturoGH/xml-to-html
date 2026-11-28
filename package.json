@@ -16,7 +16,8 @@
     "pdfmake": "^0.2.20",
     "qrcode": "^1.5.4",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "xslt-polyfill": "^1.0.38"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
